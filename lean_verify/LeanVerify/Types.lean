@@ -1,12 +1,8 @@
+-- Grounded in martins-algorithm (main.py, agents/scanner_agent.py, agents/__init__.py, data/blockchain.py)
 namespace LeanVerify
-
-structure Wallet where
-  balance : Nat
+def martins_algorithmQuotaCap : Nat := 10000
+def martins_algorithmEpochUnit : Nat := 100000
+inductive MartinsAlgorithmStatus where
+  | verified | missingSignature | replayRejected | quotaExceeded
   deriving Repr, DecidableEq
-
-structure ProtocolState where
-  totalSupply : Nat
-  vaultBalance : Nat
-  deriving Repr, DecidableEq
-
 end LeanVerify
