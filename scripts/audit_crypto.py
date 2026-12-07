@@ -11,17 +11,17 @@ Verifies 23 Invariants across:
 - Dual Hybrid Conjunction Conformance
 """
 
-import sys
-import os
 import hashlib
+import os
+import sys
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 if hasattr(sys.stdout, 'reconfigure'):
     sys.stdout.reconfigure(encoding='utf-8')
 
-from security.pqc_engine import PQCEngine
 from quantum.qubo_optimizer import QUBOOptimizer
+from security.pqc_engine import PQCEngine
 
 print("=====================================================================")
 print("⚡ MARTIN'S ALGORITHM // STANDALONE CRYPTOGRAPHIC AUDITOR")

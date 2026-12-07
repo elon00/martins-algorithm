@@ -14,18 +14,18 @@ Gate 9: Reproducibility & Known Answer Tests (KAT)
 Gate 10: Multiplicative Reality & Universal 10/10 Law Calculation
 """
 
-import sys
-import os
-import json
 import hashlib
+import json
+import os
+import sys
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 if hasattr(sys.stdout, 'reconfigure'):
     sys.stdout.reconfigure(encoding='utf-8')
 
-from security.pqc_engine import PQCEngine
 from quantum.qubo_optimizer import QUBOOptimizer
+from security.pqc_engine import PQCEngine
 
 gates = []
 

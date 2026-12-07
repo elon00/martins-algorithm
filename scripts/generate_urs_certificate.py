@@ -5,11 +5,11 @@ Runs the complete 4-tier preflight verification, computes the Master Reality Has
 and signs the certificate using NIST FIPS 204 ML-DSA-65.
 """
 
-import sys
-import os
-import json
 import hashlib
+import json
+import os
 import subprocess
+import sys
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
@@ -135,9 +135,9 @@ with open('docs/reality/URS_EVIDENCE_CERTIFICATE.md', 'w', encoding='utf-8') as 
 print("══════════════════════════════════════════════════════════════════════════")
 print("🏆 MARTIN'S ALGORITHM — URS EVIDENCE CERTIFICATE GENERATED")
 print("══════════════════════════════════════════════════════════════════════════")
-print(f"  Multiplicative Feature Reality:    1.0 / 1.0 (VERIFIED)")
-print(f"  Universal Weakest-Link (URS_10):   6.0 / 10 (Bottleneck: H = 0.6)")
-print(f"  Cumulative Dimension Average:      9.6 / 10")
+print("  Multiplicative Feature Reality:    1.0 / 1.0 (VERIFIED)")
+print("  Universal Weakest-Link (URS_10):   6.0 / 10 (Bottleneck: H = 0.6)")
+print("  Cumulative Dimension Average:      9.6 / 10")
 print(f"  Master Reality Hash (SHA-256):     {master_hash}")
-print(f"  JSON Certificate:                  reality/URS_EVIDENCE_CERTIFICATE.json")
+print("  JSON Certificate:                  reality/URS_EVIDENCE_CERTIFICATE.json")
 print("══════════════════════════════════════════════════════════════════════════\n")
