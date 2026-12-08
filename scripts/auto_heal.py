@@ -1,6 +1,6 @@
 ﻿"""Automated Self-Healing & Code Hygiene Utility."""
 import subprocess
-import sys
+
 
 def auto_heal():
     print("🩹 Running Self-Healing Auto-Correction...")

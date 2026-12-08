@@ -11,9 +11,9 @@ Verifies:
 8. Dual Hybrid Policy Authorization Conjunction
 """
 
-import sys
-import os
 import hashlib
+import os
+import sys
 import unittest
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -21,8 +21,9 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 if hasattr(sys.stdout, 'reconfigure'):
     sys.stdout.reconfigure(encoding='utf-8')
 
-from security.pqc_engine import PQCEngine
 from quantum.qubo_optimizer import QUBOOptimizer
+from security.pqc_engine import PQCEngine
+
 
 class TestNISTAndWycheproof(unittest.TestCase):
     @classmethod

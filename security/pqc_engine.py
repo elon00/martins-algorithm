@@ -7,10 +7,10 @@ Provides:
 - Fail-Closed Abort on Bit-Flip Tampering
 """
 
+import json
 import os
 import subprocess
-import json
-from typing import Dict, Any, Optional, Tuple
+from typing import Any
 
 SCRIPTS_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "scripts")
 PQC_CLI_PATH = os.path.join(SCRIPTS_DIR, "pqc_cli.mjs")
@@ -22,7 +22,7 @@ class PQCEngine:
     def __init__(self, cli_path: str = PQC_CLI_PATH):
         self.cli_path = cli_path
 
-    def _exec_cli(self, *args: str) -> Dict[str, Any]:
+    def _exec_cli(self, *args: str) -> dict[str, Any]:
         cmd = ["node", self.cli_path] + list(args)
         proc = subprocess.run(cmd, capture_output=True, text=True, encoding='utf-8', errors='replace')
         if proc.returncode != 0:
@@ -35,7 +35,7 @@ class PQCEngine:
     # -------------------------------------------------------------------------
     # NIST FIPS 204 ML-DSA-65
     # -------------------------------------------------------------------------
-    def generate_dsa_keypair(self, seed_hex: Optional[str] = None) -> Tuple[str, str]:
+    def generate_dsa_keypair(self, seed_hex: str | None = None) -> tuple[str, str]:
         args = ["keygen_dsa"]
         if seed_hex:
             args.append(seed_hex)
@@ -56,14 +56,14 @@ class PQCEngine:
     # -------------------------------------------------------------------------
     # NIST FIPS 203 ML-KEM-768
     # -------------------------------------------------------------------------
-    def generate_kem_keypair(self, seed_hex: Optional[str] = None) -> Tuple[str, str]:
+    def generate_kem_keypair(self, seed_hex: str | None = None) -> tuple[str, str]:
         args = ["keygen_kem"]
         if seed_hex:
             args.append(seed_hex)
         res = self._exec_cli(*args)
         return res["publicKeyHex"], res["secretKeyHex"]
 
-    def encapsulate_kem(self, public_key_hex: str) -> Tuple[str, str]:
+    def encapsulate_kem(self, public_key_hex: str) -> tuple[str, str]:
         res = self._exec_cli("encaps_kem", public_key_hex)
         return res["ciphertextHex"], res["sharedSecretHex"]
 

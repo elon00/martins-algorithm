@@ -1,12 +1,14 @@
 import sys
+
 if hasattr(sys.stdout, 'reconfigure'):
     sys.stdout.reconfigure(encoding='utf-8')
 
-from martin_core.scoring import MartinScoringEngine
 from martin_core.evidence import EvidenceEngine
+from martin_core.scoring import MartinScoringEngine
 from quantum.qubo_optimizer import QUBOOptimizer
 from security.policy_engine import PolicyEngine
 from security.pqc_engine import PQCEngine
+
 
 def run():
     print("\n========================================================")
@@ -70,7 +72,7 @@ def run():
     print(f"[⚛️] SQA Ground Energy:    {sqa_result['energy']:.2f}")
     print(f"[📊] Martin Score:         {opt['martin_score']} / 100")
     print(f"[🔒] ZK Evidence Root:     {opt['evidence_root'][:16]}... (Committed)")
-    print(f"[🛡️] PQC Scheme:           NIST FIPS 204 ML-DSA-65 (1952B pk, 3309B sig)")
+    print("[🛡️] PQC Scheme:           NIST FIPS 204 ML-DSA-65 (1952B pk, 3309B sig)")
     print(f"[✅] Policy Gate:          {decision['action']}")
     print(f"[📜] Security Status:      {decision['reason']}")
     print("\n🚀 SYSTEM 100% OPERATIONAL & REALITY CERTIFIED!\n")

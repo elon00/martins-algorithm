@@ -7,8 +7,10 @@ Implements:
 - Deterministic CSPRNG Invariant Testing
 """
 
-from typing import List, Dict, Any, Tuple, Optional
+from typing import Any
+
 import numpy as np
+
 
 class QUBOOptimizer:
     def __init__(self, max_k: int = 2, trotter_slices: int = 8, annealing_steps: int = 100):
@@ -16,7 +18,7 @@ class QUBOOptimizer:
         self.trotter_slices = trotter_slices
         self.annealing_steps = annealing_steps
 
-    def build_qubo_matrix(self, candidates: List[Dict[str, Any]], penalty: float = 100.0) -> Tuple[np.ndarray, np.ndarray]:
+    def build_qubo_matrix(self, candidates: list[dict[str, Any]], penalty: float = 100.0) -> tuple[np.ndarray, np.ndarray]:
         """
         Formulates the QUBO objective:
         min x^T Q x  <=> max Sum(score_i * x_i) - lambda * (Sum(x_i) - K)^2
@@ -44,7 +46,7 @@ class QUBOOptimizer:
 
         return Q, scores
 
-    def solve_classical(self, candidates: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
+    def solve_classical(self, candidates: list[dict[str, Any]]) -> list[dict[str, Any]]:
         """
         Classical deterministic greedy/exact solver for validation & baseline comparison.
         """
@@ -54,7 +56,7 @@ class QUBOOptimizer:
         top_indices = np.argsort(-scores)[:self.max_k]
         return [candidates[i] for i in top_indices]
 
-    def solve_sqa(self, candidates: List[Dict[str, Any]], seed: Optional[int] = 42) -> Dict[str, Any]:
+    def solve_sqa(self, candidates: list[dict[str, Any]], seed: int | None = 42) -> dict[str, Any]:
         """
         Simulated Quantum Annealing (SQA)
         Uses Path-Integral Monte Carlo across M Suzuki-Trotter replicas to simulate

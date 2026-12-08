@@ -5,6 +5,7 @@ on:
     branches: [ main, master ]
   pull_request:
     branches: [ main, master ]
+  workflow_dispatch:
 
 jobs:
   verify-proofs:
@@ -13,11 +14,25 @@ jobs:
       - name: Checkout Repository
         uses: actions/checkout@v4
 
+      - name: Reject sorry / admit / unjustified axioms
+        run: |
+          if grep -rnE '\b(sorry|admit)\b' lean_verify/LeanVerify*; then
+            echo "::error::Proof bypass (sorry/admit) detected!"
+            exit 1
+          fi
+          if grep -rnE '^\s*axiom\b' lean_verify/LeanVerify*; then
+            echo "::error::Unjustified axiom detected!"
+            exit 1
+          fi
+
       - name: Install Elan & Lean 4
         uses: leanprover/lean-action@v1
         with:
           lake-package-directory: lean_verify
+          axiom-audit: true
 
-      - name: Build & Verify All Theorems
+      - name: Run Refinement & Theorems Check
         working-directory: lean_verify
-        run: lake build
+        run: |
+          lake env lean LeanVerify/Refinement.lean
+          lake env lean LeanVerify/Theorems.lean

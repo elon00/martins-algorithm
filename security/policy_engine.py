@@ -1,5 +1,7 @@
-from typing import Dict, Any, Optional
+from typing import Any
+
 from security.pqc_engine import PQCEngine
+
 
 class PolicyEngine:
     def __init__(self):
@@ -7,11 +9,11 @@ class PolicyEngine:
 
     def evaluate(
         self,
-        opt: Dict[str, Any],
-        dsa_signature_hex: Optional[str] = None,
-        dsa_public_key_hex: Optional[str] = None,
+        opt: dict[str, Any],
+        dsa_signature_hex: str | None = None,
+        dsa_public_key_hex: str | None = None,
         classical_signature_valid: bool = True
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         """
         Policy Engine with Multi-Tier Validation:
         1. Security threshold (Martin Score >= 50.0)

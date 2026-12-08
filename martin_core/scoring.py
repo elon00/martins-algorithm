@@ -1,7 +1,7 @@
 ﻿"""Deterministic Martin Scoring Engine v2.0."""
 
 from dataclasses import dataclass
-from typing import Any, Optional
+from typing import Any
 
 
 @dataclass(frozen=True)
@@ -20,7 +20,7 @@ DEFAULT_WEIGHTS = MartinWeights()
 class MartinScoringEngine:
     """Computes deterministic Martin Score v2.0."""
 
-    def __init__(self, weights: Optional[MartinWeights] = None) -> None:
+    def __init__(self, weights: MartinWeights | None = None) -> None:
         """Initializes scoring engine."""
         self.weights = weights if weights is not None else DEFAULT_WEIGHTS
         self.version = "martin-v2.0"
