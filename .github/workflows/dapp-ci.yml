@@ -71,6 +71,7 @@ jobs:
           if [ -d "contracts" ] && [ -f "foundry.toml" ]; then
             curl -L https://foundry.paradigm.xyz | bash
             export PATH="$HOME/.foundry/bin:$PATH"
+            export PATH="$HOME/.foundry/bin:$HOME/.config/.foundry/bin:$PATH"
             foundryup
             echo "[+] Running forge test..."
             forge test -vvv
